@@ -31,9 +31,9 @@ function ProjectPage() {
       title: "Portfolio moderno",
       description: "Sito personale con animazioni",
       details: "Portfolio sviluppato con animazioni e design moderno.",
-      tech: ["React", "Tailwind"],
+      tech: ["React", "Tailwind", "Framer Motion", "JavaScript", "Laravel"],
       image: "https://via.placeholder.com/800x400",
-      github: "#",
+      github: "https://github.com/casuccivalentina/portfolio-react",
       demo: "#"
     }
   ])
@@ -58,7 +58,7 @@ function ProjectPage() {
         animate={{ rotate: 360 }}
         transition={{
           repeat: Infinity,
-          duration: 1.2,
+          duration: 1.3,
           ease: "linear"
         }}
       >
@@ -74,10 +74,10 @@ function ProjectPage() {
         {/* Salsa */}
         <circle cx="100" cy="100" r="75" fill="#F1FAEE" />
 
-        {/* Formaggio */}
+        {/* Pomodor */}
         <circle cx="100" cy="100" r="75" fill="#E63946" />
 
-        {/* Pepperoni */}
+        {/* Mozzarella */}
         <circle cx="70" cy="70" r="10" fill="#F1FAEE" />
         <circle cx="130" cy="80" r="10" fill="#F1FAEE" />
         <circle cx="100" cy="120" r="10" fill="#F1FAEE" />

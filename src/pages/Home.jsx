@@ -24,7 +24,7 @@ function Home() {
       id: "portfolio",
       title: "Portfolio moderno",
       description: "Sito personale con animazioni e design moderno",
-      tech: ["React", "Tailwind"],
+      tech: ["React", "Tailwind", "Framer Motion", "JavaScript", "Laravel"],
       link: "#"
     }
   ])
