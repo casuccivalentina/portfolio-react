@@ -5,6 +5,9 @@ import { useState, useEffect } from "react"
 function ProjectPage() {
   const { id } = useParams()
 
+  const isPizza = id === "DoppioZero"
+  const isPortfolio = id === "portfolio"
+
   const [projects] = useState([
     {
       id: "DoppioZero",
@@ -52,74 +55,90 @@ function ProjectPage() {
   }, [])
 
   if (loading) {
-  return (
-    <div className="bg-black h-screen flex items-center justify-center overflow-hidden">
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{
-          repeat: Infinity,
-          duration: 1.3,
-          ease: "linear"
-        }}
-      >
-        <svg
-        width="200"
-        height="200"
-        viewBox="0 0 200 200"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Base pizza */}
-        <circle cx="100" cy="100" r="90" fill="#F4A261" />
-
-        {/* Salsa */}
-        <circle cx="100" cy="100" r="75" fill="#F1FAEE" />
-
-        {/* Pomodor */}
-        <circle cx="100" cy="100" r="75" fill="#E63946" />
-
-        {/* Mozzarella */}
-        <circle cx="70" cy="70" r="10" fill="#F1FAEE" />
-        <circle cx="130" cy="80" r="10" fill="#F1FAEE" />
-        <circle cx="100" cy="120" r="10" fill="#F1FAEE" />
-        <circle cx="60" cy="120" r="10" fill="#F1FAEE" />
-        <circle cx="140" cy="120" r="10" fill="#F1FAEE" />
-
-        {/* Bordo */}
-        <circle
-          cx="100"
-          cy="100"
-          r="90"
-          fill="none"
-          stroke="#E9C46A"
-          strokeWidth="10"
-        />
-      </svg>
-      </motion.div>
-          </div>
-  )
-}
-
-
-  if (loading) {
     return (
-      <div className="bg-neutral-950 text-white min-h-screen flex items-center justify-center">
-        <motion.img
-          src="https://i.gifer.com/ZZ5H.gif"
-          alt="Loading..."
-          className="w-40 h-40"
-          animate={{ rotate: 360 }}
-          transition={{ 
-            repeat: Infinity,
-            duration: 1,
-            ease: "linear"
-          }}
-        />
+      <div className="bg-black h-screen flex items-center justify-center">
+
+        {/* Pizzaeria project */}
+        {isPizza && (
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{
+              repeat: Infinity,
+              duration: 1.3,
+              ease: "linear"
+            }}
+          >
+            {/* SVG PIZZA */}
+            <svg width="200" height="200" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="90" fill="#F4A261" />
+              <circle cx="100" cy="100" r="75" fill="#EA794B" />
+              <circle cx="100" cy="100" r="65" fill="#E63946" />
+
+              <circle cx="70" cy="70" r="10" fill="#FFF8E7" />
+              <circle cx="130" cy="80" r="10" fill="#FFF8E7" />
+              <circle cx="100" cy="120" r="10" fill="#FFF8E7" />
+              <circle cx="60" cy="120" r="10" fill="#FFF8E7" />
+              <circle cx="140" cy="120" r="10" fill="#FFF8E7" />
+            </svg>
+          </motion.div>
+        )}
+
+        {/* Portfolio project */}
+        {isPortfolio && (
+          <motion.svg
+            width="200"
+            height="200"
+            viewBox="0 0 200 200"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <motion.rect
+              x="30"
+              y="50"
+              width="140"
+              height="10"
+              rx="5"
+              fill="#00FF00"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.5 }}
+            />
+
+            <motion.rect
+              x="30"
+              y="80"
+              width="100"
+              height="10"
+              rx="5"
+              fill="#00FF00"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            />
+
+            <motion.rect
+              x="30"
+              y="110"
+              width="120"
+              height="10"
+              rx="5"
+              fill="#00FF00"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+            />
+          </motion.svg>
+        )}
+
       </div>
     )
   }
+
   if (!project) {
     return <h1 className="text-white">Progetto non trovato</h1>
   }
+
+
 
   return (
     
